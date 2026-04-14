@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios — Daniel Bolivar · Monark</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Pricing ── */
+    .srv-pricing {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 16px 0;
+    }
+
+    .srv-section-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #f0f0f0;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .srv-section-sub {
+      text-align: center;
+      font-size: 13.5px;
+      color: #555;
+      margin-bottom: 36px;
+    }
+
+    .srv-plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .srv-plan {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      padding: 28px 22px;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .srv-plan:hover {
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .srv-plan.popular {
+      border-color: #3b82f6;
+      box-shadow: 0 0 40px rgba(59, 130, 246, 0.12);
+    }
+
+    .srv-badge-popular {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .srv-plan-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #3b82f6;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+
+    .srv-plan-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f0f0f0;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .srv-plan-price span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    .srv-plan-desc {
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .srv-plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+
+    .srv-plan-features li {
+      font-size: 12.5px;
+      color: #888;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .srv-plan-features li::before {
+      content: '✓';
+      color: #3b82f6;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .srv-plan-btn {
+      display: block;
+      text-align: center;
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .srv-plan-btn:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    .srv-plan-btn.outline {
+      border: 1px solid #2a2a2a;
+      color: #888;
+    }
+
+    .srv-plan-btn.outline:hover {
+      border-color: #3b82f6;
+      color: #3b82f6;
+    }
+
+    .srv-plan-btn.solid {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: white;
+    }
+
+    /* ── FAQ ── */
+    .srv-faq {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 16px;
+    }
+
+    .srv-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .srv-faq-item {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .srv-faq-q {
+      padding: 16px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e0e0e0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      transition: color 0.2s;
+    }
+
+    .srv-faq-q:hover { color: #3b82f6; }
+
+    .srv-faq-q::after {
+      content: '+';
+      font-size: 18px;
+      color: #3b82f6;
+      font-weight: 400;
+      transition: transform 0.2s;
+    }
+
+    .srv-faq-item.open .srv-faq-q::after { transform: rotate(45deg); }
+
+    .srv-faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.2s;
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+      padding: 0 20px;
+    }
+
+    .srv-faq-item.open .srv-faq-a {
+      max-height: 200px;
+      padding: 0 20px 16px;
+    }
+
+    @media (max-width: 600px) {
+      .srv-plans { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="index.html">
+      <div class="nav-logo">DB</div>
+      <span>Monark</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <div class="nav-toggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="card">
+
+      <div class="header">
+        <div class="avatar">DB</div>
+        <div class="header-text">
+          <div class="agency">Monark</div>
+          <div class="name">Servicios</div>
+          <div class="title">Lo que puedo hacer por tu negocio</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="services-grid">
+        <div class="service-item">
+          <div class="service-icon">⚙️</div>
+          <div class="service-info">
+            <h3>Automatizaciones con n8n</h3>
+            <p>Flujos de trabajo que conectan tus apps y eliminan tareas repetitivas del día a día.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">🤖</div>
+          <div class="service-info">
+            <h3>Agentes con IA</h3>
+            <p>Bots y agentes inteligentes que responden, procesan y toman decisiones por ti.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">🔗</div>
+          <div class="service-info">
+            <h3>Integraciones de apps</h3>
+            <p>Conecto CRMs, WhatsApp, Google Sheets, email y más en un solo flujo unificado.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">📊</div>
+          <div class="service-info">
+            <h3>Reportes automáticos</h3>
+            <p>Dashboards y reportes que se generan solos y llegan a tu bandeja de entrada.</p>
+          </div>
+        </div>
+      </div>
+
+      <a class="cta" href="contacto.html">Hablemos de tu proyecto →</a>
+
+      <div class="footer">
+        <a href="https://monarklabs.co" target="_blank">monarklabs.co</a> · 2026
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Precios -->
+  <div class="srv-pricing">
+    <h2 class="srv-section-title">Planes</h2>
+    <p class="srv-section-sub">Elige el que mejor se adapte a tu negocio</p>
+    <div class="srv-plans">
+
+      <div class="srv-plan">
+        <div class="srv-plan-name">Básico</div>
+        <div class="srv-plan-price">$800k <span>COP / mes</span></div>
+        <div class="srv-plan-desc">Ideal para emprendedores y freelancers</div>
+        <ul class="srv-plan-features">
+          <li>1 automatización activa</li>
+          <li>Hasta 3 apps conectadas</li>
+          <li>Soporte por email</li>
+          <li>Revisión mensual del flujo</li>
+        </ul>
+        <a class="srv-plan-btn outline" href="contacto.html">Comenzar →</a>
+      </div>
+
+      <div class="srv-plan popular">
+        <div class="srv-badge-popular">Popular</div>
+        <div class="srv-plan-name">Pro</div>
+        <div class="srv-plan-price">$2.2M <span>COP / mes</span></div>
+        <div class="srv-plan-desc">Para negocios que quieren escalar</div>
+        <ul class="srv-plan-features">
+          <li>Hasta 5 automatizaciones</li>
+          <li>Apps ilimitadas</li>
+          <li>Agente IA incluido</li>
+          <li>Soporte prioritario WhatsApp</li>
+          <li>Reportes automáticos mensuales</li>
+        </ul>
+        <a class="srv-plan-btn solid" href="contacto.html">Comenzar →</a>
+      </div>
+
+      <div class="srv-plan">
+        <div class="srv-plan-name">Empresarial</div>
+        <div class="srv-plan-price">A medida</div>
+        <div class="srv-plan-desc">Soluciones personalizadas para tu empresa</div>
+        <ul class="srv-plan-features">
+          <li>Automatizaciones ilimitadas</li>
+          <li>Infraestructura dedicada</li>
+          <li>Capacitación al equipo</li>
+          <li>SLA garantizado</li>
+          <li>Consultoría estratégica</li>
+        </ul>
+        <a class="srv-plan-btn outline" href="contacto.html">Contactar →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="srv-faq">
+    <h2 class="srv-section-title">Preguntas frecuentes</h2>
+    <p class="srv-section-sub">Lo que más me preguntan antes de arrancar</p>
+    <div class="srv-faq-list">
+      <div class="srv-faq-item">
+        <div class="srv-faq-q">¿Necesito saber programar para usar las automatizaciones?</div>
+        <div class="srv-faq-a">No. Todo lo que construyo funciona de forma visual y transparente. Tú solo ves los resultados: notificaciones, reportes, respuestas automáticas. No necesitas tocar ningún código.</div>
+      </div>
+      <div class="srv-faq-item">
+        <div class="srv-faq-q">¿Cuánto tiempo tarda en estar lista una automatización?</div>
+        <div class="srv-faq-a">Depende de la complejidad, pero la mayoría de flujos están listos en 3 a 7 días hábiles. Los proyectos empresariales pueden tomar entre 2 y 4 semanas.</div>
+      </div>
+      <div class="srv-faq-item">
+        <div class="srv-faq-q">¿Qué apps puedo conectar con n8n?</div>
+        <div class="srv-faq-a">n8n soporta más de 400 integraciones nativas: WhatsApp, Gmail, Google Sheets, Notion, Slack, HubSpot, Shopify, Airtable, y muchas más. Si la app tiene API, se puede conectar.</div>
+      </div>
+      <div class="srv-faq-item">
+        <div class="srv-faq-q">¿Qué pasa si algo falla después de la entrega?</div>
+        <div class="srv-faq-a">Todos los planes incluyen soporte post-entrega. Si algo falla dentro de los 30 días siguientes, lo corrijo sin costo adicional. En los planes Pro y Empresarial el soporte es continuo.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    &copy; 2026 <a href="https://monarklabs.co" target="_blank">Monark</a> · Daniel Bolivar Heredia · Todos los derechos reservados
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.srv-faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.closest('.srv-faq-item').classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio — Daniel Bolivar · Monark</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── Stats ── */
+    .home-stats {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 16px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .home-stat-card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .home-stat-card:hover {
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .home-stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6, #60a5fa);
+    }
+
+    .home-stat-number {
+      font-size: 36px;
+      font-weight: 800;
+      color: #3b82f6;
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .home-stat-label {
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* ── How it works ── */
+    .home-how {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 16px;
+    }
+
+    .home-section-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #f0f0f0;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .home-section-sub {
+      text-align: center;
+      font-size: 13.5px;
+      color: #555;
+      margin-bottom: 36px;
+    }
+
+    .home-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .home-step {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .home-step:hover {
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .home-step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #3b82f6;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .home-step h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f0f0f0;
+      margin-bottom: 8px;
+    }
+
+    .home-step p {
+      font-size: 12.5px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      .home-stats, .home-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="index.html">
+      <div class="nav-logo">DB</div>
+      <span>Monark</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    <div class="nav-toggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="card">
+
+      <div class="header">
+        <div class="avatar">DB</div>
+        <div class="header-text">
+          <div class="agency">Monark</div>
+          <div class="name">Daniel Bolivar Heredia</div>
+          <div class="title">Desarrollador de automatizaciones<br>para negocios con n8n</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="badge-row">
+        <div class="badge"><span>⚙️</span>n8n</div>
+        <div class="badge"><span>🔗</span>Automatizaciones</div>
+        <div class="badge"><span>🤖</span>IA & Flujos</div>
+        <div class="badge"><span>🚀</span>Negocios</div>
+      </div>
+
+      <p style="font-size:13.5px; color:#777; line-height:1.7; margin-bottom:24px;">
+        Ayudo a negocios a ahorrar tiempo y escalar sus operaciones conectando
+        sus herramientas favoritas con flujos de trabajo inteligentes, sin código.
+      </p>
+
+      <a class="cta" href="servicios.html">Ver mis servicios →</a>
+
+      <div class="footer">
+        <a href="https://monarklabs.co" target="_blank">monarklabs.co</a> · 2026
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="home-stats">
+    <div class="home-stat-card">
+      <div class="home-stat-number">+40</div>
+      <div class="home-stat-label">Clientes atendidos</div>
+    </div>
+    <div class="home-stat-card">
+      <div class="home-stat-number">+120</div>
+      <div class="home-stat-label">Automatizaciones entregadas</div>
+    </div>
+    <div class="home-stat-card">
+      <div class="home-stat-number">+8k</div>
+      <div class="home-stat-label">Horas ahorradas</div>
+    </div>
+  </div>
+
+  <!-- Cómo funciono -->
+  <div class="home-how">
+    <h2 class="home-section-title">¿Cómo funciono?</h2>
+    <p class="home-section-sub">Un proceso simple para transformar tu negocio</p>
+    <div class="home-steps">
+      <div class="home-step">
+        <div class="home-step-num">1</div>
+        <h3>Consulta gratuita</h3>
+        <p>Hablamos sobre tus procesos actuales e identificamos qué tareas se pueden automatizar.</p>
+      </div>
+      <div class="home-step">
+        <div class="home-step-num">2</div>
+        <h3>Diseño del flujo</h3>
+        <p>Construyo el flujo en n8n conectando tus apps y probando cada paso hasta que funcione perfecto.</p>
+      </div>
+      <div class="home-step">
+        <div class="home-step-num">3</div>
+        <h3>Entrega y soporte</h3>
+        <p>Implemento la automatización en tu negocio y te acompaño en los primeros 30 días.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    &copy; 2026 <a href="https://monarklabs.co" target="_blank">Monark</a> · Daniel Bolivar Heredia · Todos los derechos reservados
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
